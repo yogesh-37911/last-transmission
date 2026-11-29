@@ -33,5 +33,6 @@ Live verification on the Vercel deployment:
 | Built CSS | 200 | Pass |
 | Built JavaScript | 200 | Pass |
 
-Both missing URLs were opened directly; the nested route was reloaded and retained its URL while showing the custom experience. The Home page was opened in a fresh tab. The 94.7 MHz transmission and hidden 101.3 MHz fragment were exercised in the browser. Keyboard arrow tuning and visible focus were checked locally; the layout was checked at a 360px viewport. A browser console inspection and slow-network audit remain unverified.
+Both missing URLs were opened directly; the nested route was reloaded and retained its URL while showing the custom experience. The Home page was opened in a fresh tab. On the live site, **Find the Carrier** locks to 94.7 MHz and reveals the main message; **Reset Dial** returns to scanning; the hidden 101.3 MHz fragment and keyboard arrow tuning also work. Visible focus was checked locally, and the layout was checked at a 360px viewport. A browser console inspection and slow-network audit remain unverified.
+
 
