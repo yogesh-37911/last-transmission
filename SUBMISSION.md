@@ -2,7 +2,7 @@
 
 ## Project
 
-**The Last Transmission** — a newspaper case file opens a haunted missing-street mystery. Recover two spoken radio transmissions, rebuild an archival photograph, use its key to open a sealed evidence box, and solve the final frequency lock to expose the station's hidden image.
+**The Last Transmission** — a newspaper case file opens a haunted missing-street mystery. Recover two spoken radio transmissions, rebuild an archival photograph, use its key to open a sealed evidence box, and solve the final frequency lock to expose the station's hidden image. A final button sends the visitor to the site's real Vercel 404 page.
 
 ## Links
 
