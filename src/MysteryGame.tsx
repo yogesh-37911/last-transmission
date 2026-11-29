@@ -13,7 +13,7 @@ type Progress = {
   reducedMotion: boolean;
 };
 
-type EndingPhase = 'idle' | 'message' | 'glitch' | 'flicker' | 'darken' | 'blackout' | 'lost';
+type EndingPhase = 'idle' | 'flicker' | 'darken' | 'blackout' | 'lost';
 type Channel = '947' | '1013';
 
 const SAVE_KEY = 'last-transmission-mystery-v1';
@@ -257,23 +257,99 @@ function MysteryGame() {
     const context = getAudioContext();
     if (!context) return;
     if (kind === 'scream') {
-      const oscillator = context.createOscillator();
-      const filter = context.createBiquadFilter();
-      const gain = context.createGain();
-      oscillator.type = 'sawtooth';
-      oscillator.frequency.setValueAtTime(310, context.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(1320, context.currentTime + 0.65);
-      oscillator.frequency.exponentialRampToValueAtTime(480, context.currentTime + 1.45);
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(850, context.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(1900, context.currentTime + 0.85);
-      filter.Q.value = 3;
-      gain.gain.setValueAtTime(0.001, context.currentTime);
-      gain.gain.linearRampToValueAtTime(0.12, context.currentTime + 0.3);
-      gain.gain.setValueAtTime(0.12, context.currentTime + 0.95);
-      gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 1.55);
-      oscillator.connect(filter); filter.connect(gain); gain.connect(context.destination);
-      oscillator.start(); oscillator.stop(context.currentTime + 1.6);
+      const now = context.currentTime;
+      const duration = 2.65;
+      const voice = context.createGain();
+      const master = context.createGain();
+      const compressor = context.createDynamicsCompressor();
+      const shaper = context.createWaveShaper();
+      const curve = new Float32Array(257);
+      for (let index = 0; index < curve.length; index += 1) {
+        const sample = (index * 2) / (curve.length - 1) - 1;
+        curve[index] = Math.tanh(sample * 2.8);
+      }
+      shaper.curve = curve;
+      compressor.threshold.value = -23;
+      compressor.ratio.value = 5;
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.linearRampToValueAtTime(0.42, now + 0.24);
+      master.gain.setValueAtTime(0.36, now + 1.35);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      voice.gain.setValueAtTime(0.0001, now);
+      voice.gain.linearRampToValueAtTime(0.9, now + 0.16);
+      voice.gain.setValueAtTime(0.75, now + 1.42);
+      voice.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      // Harmonic vocal source and moving formants make a strained open-vowel cry.
+      const source = context.createOscillator();
+      const subharmonic = context.createOscillator();
+      const vibrato = context.createOscillator();
+      const vibratoDepth = context.createGain();
+      const sourceMix = context.createGain();
+      source.type = 'sawtooth';
+      source.frequency.setValueAtTime(285, now);
+      source.frequency.exponentialRampToValueAtTime(760, now + 0.62);
+      source.frequency.exponentialRampToValueAtTime(515, now + 1.48);
+      source.frequency.exponentialRampToValueAtTime(330, now + duration);
+      subharmonic.type = 'triangle';
+      subharmonic.frequency.setValueAtTime(142, now);
+      subharmonic.frequency.exponentialRampToValueAtTime(380, now + 0.62);
+      subharmonic.frequency.exponentialRampToValueAtTime(165, now + duration);
+      vibrato.type = 'sine';
+      vibrato.frequency.setValueAtTime(5.4, now);
+      vibratoDepth.gain.setValueAtTime(7, now);
+      vibratoDepth.gain.linearRampToValueAtTime(24, now + 0.5);
+      vibrato.connect(vibratoDepth);
+      vibratoDepth.connect(source.detune);
+      vibratoDepth.connect(subharmonic.detune);
+      source.connect(sourceMix);
+      subharmonic.connect(sourceMix);
+      sourceMix.gain.value = 0.7;
+      const formants = [
+        { frequency: 780, q: 2.6, gain: 1 },
+        { frequency: 1280, q: 3.2, gain: 0.72 },
+        { frequency: 2680, q: 4.5, gain: 0.28 },
+      ];
+      for (const formant of formants) {
+        const filter = context.createBiquadFilter();
+        const layer = context.createGain();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(formant.frequency, now);
+        filter.frequency.linearRampToValueAtTime(formant.frequency * 1.28, now + 0.6);
+        filter.frequency.linearRampToValueAtTime(formant.frequency * 0.86, now + 1.5);
+        filter.Q.value = formant.q;
+        layer.gain.value = formant.gain;
+        sourceMix.connect(filter);
+        filter.connect(layer);
+        layer.connect(voice);
+      }
+
+      const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let index = 0; index < samples.length; index += 1) samples[index] = (Math.random() * 2 - 1) * (0.55 + Math.random() * 0.45);
+      const breath = context.createBufferSource();
+      const breathFilter = context.createBiquadFilter();
+      const breathGain = context.createGain();
+      breath.buffer = buffer;
+      breathFilter.type = 'bandpass';
+      breathFilter.frequency.setValueAtTime(1850, now);
+      breathFilter.frequency.exponentialRampToValueAtTime(720, now + duration);
+      breathFilter.Q.value = 0.8;
+      breathGain.gain.setValueAtTime(0.0001, now);
+      breathGain.gain.linearRampToValueAtTime(0.2, now + 0.18);
+      breathGain.gain.setValueAtTime(0.1, now + 1.5);
+      breathGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      breath.connect(breathFilter);
+      breathFilter.connect(breathGain);
+      breathGain.connect(master);
+      voice.connect(shaper);
+      shaper.connect(master);
+      master.connect(compressor);
+      compressor.connect(context.destination);
+      source.start(now); source.stop(now + duration);
+      subharmonic.start(now); subharmonic.stop(now + duration);
+      vibrato.start(now); vibrato.stop(now + duration);
+      breath.start(now); breath.stop(now + duration);
       return;
     }
     const notes = kind === 'solve' ? [440, 554, 659] : kind === 'unlock' ? [196, 294] : kind === 'key' ? [440, 370] : [730, 510];
@@ -377,11 +453,9 @@ function MysteryGame() {
   useEffect(() => {
     if (route !== '/final' || endingPhase === 'idle' || endingPhase === 'lost') return;
     const next: Record<Exclude<EndingPhase, 'idle' | 'lost'>, { phase: EndingPhase; delay: number }> = {
-      message: { phase: 'glitch', delay: 1300 },
-      glitch: { phase: 'flicker', delay: 1100 },
-      flicker: { phase: 'darken', delay: 2200 },
-      darken: { phase: 'blackout', delay: 2200 },
-      blackout: { phase: 'lost', delay: 3000 },
+      flicker: { phase: 'darken', delay: 1750 },
+      darken: { phase: 'blackout', delay: 1450 },
+      blackout: { phase: 'lost', delay: 3100 },
     };
     if (endingPhase === 'blackout' && !screamPlayedRef.current) {
       screamPlayedRef.current = true;
@@ -421,7 +495,7 @@ function MysteryGame() {
 
   return <main className={'page-shell mystery-shell' + (progress.reducedMotion ? ' reduced-motion' : '') + (isEnding ? ' ending ending-' + endingPhase : '')}>
     {isEnding ? <>
-      {endingPhase === 'message' && <div className="final-corruption" role="status"><p>404-ERROR-U LOST</p><small>CASE IDENTIFICATION / ELIAS VENN / NIGHT ENGINEER</small></div>}
+      {['flicker', 'darken'].includes(endingPhase) && <div className="final-corruption" role="status"><p>404-ERROR-U LOST</p><small>CASE IDENTIFICATION / ELIAS VENN / NIGHT ENGINEER</small></div>}
       <div className="ending-fuzz" aria-hidden="true" />
     </> : <>
       <CaseMasthead progress={progress} onSound={() => updateProgress({ soundEnabled: !progress.soundEnabled })} onMotion={() => updateProgress({ reducedMotion: !progress.reducedMotion })} />
@@ -485,7 +559,7 @@ function MysteryGame() {
       </section>}
 
       {(route === '/' || isMissing) && <section className="escape-row mystery-next-row" aria-label="Investigation progression">
-        <div className="escape-copy"><span className="escape-symbol" aria-hidden="true">⌕</span><div><strong>{allTransmissionsHeard(progress) ? 'Both voices are in the log.' : 'The case is not closed.'}</strong><span>{allTransmissionsHeard(progress) ? 'A photograph surfaced behind the station clock.' : 'Tune both 94.7 and 101.3 MHz and listen until each recording ends.'}</span></div></div>
+        <div className="escape-copy"><div><strong>{allTransmissionsHeard(progress) ? 'Both voices are in the log.' : 'The case is not closed.'}</strong><span>{allTransmissionsHeard(progress) ? 'A photograph surfaced behind the station clock.' : 'Tune both 94.7 and 101.3 MHz and listen until each recording ends.'}</span></div></div>
         {allTransmissionsHeard(progress) ? <div className="unlocked-evidence"><img src="/assets/lost-boy-evidence.png" alt="Recovered monochrome photograph of a boy standing alone in the abandoned station" /><button className="home-link" type="button" onClick={() => navigate('/puzzle')}>NEXT TRANSMISSION <span aria-hidden="true">→</span></button></div> : <button className="home-link" type="button" disabled aria-describedby="both-required">EVIDENCE SEALED <span aria-hidden="true">· ·</span></button>}
       </section>}
       {!allTransmissionsHeard(progress) && (route === '/' || isMissing) && <p className="locked-hint" id="both-required">BOTH VOICES MUST FINISH BEFORE THE PHOTOGRAPH CAN BE RECOVERED.</p>}
@@ -497,7 +571,7 @@ function MysteryGame() {
       {route === '/evidence-room' && <BoxStage progress={progress} onOpen={() => updateProgress({ boxOpened: true })} onNext={() => navigate('/final')} playSound={playSound} />}
       {route === '/final' && <FinalStage progress={progress} onChange={(change) => updateProgress(change)} onReveal={() => {
         updateProgress({ finalImageRevealed: true });
-        setEndingPhase('message');
+        setEndingPhase('flicker');
         playSound('reveal');
       }} />}
 
