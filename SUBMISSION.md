@@ -33,6 +33,6 @@ Live verification on the Vercel deployment:
 | Built CSS | 200 | Pass |
 | Built JavaScript | 200 | Pass |
 
-The latest interaction changes were checked locally: the newspaper intro opens on the home page; the radio starts off and the dial is disabled; turning it on plays generated static; tuning to 94.7 MHz speaks the first message; and 101.3 MHz speaks the hidden second message. The transmission status reached **TRANSMISSION COMPLETE** for both messages. The live route status table above records the previous deployment; recheck after the audio update is deployed.
+The audio release is live at commit `b1d8aa6`. The homepage newspaper, powered-off start, and disabled tuning control were confirmed on the live site. At 94.7 MHz and 101.3 MHz, the live receiver revealed each transcript and displayed the matching incoming-voice state; locally, both messages reached **TRANSMISSION COMPLETE**. The single-segment missing route was also opened live and showed the powered-off receiver with its **Return Home** link.
 
 
