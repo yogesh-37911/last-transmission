@@ -4,7 +4,7 @@ An interactive 404 experience for the haX.baby 404 Hackathon. A missing address 
 
 ## The experience
 
-The visitor sees the missing path in the station ledger, then tunes a silent visual receiver toward the only carrier that remains. At 94.7 MHz, the last message is recovered. A second fragment waits at 101.3 MHz. A permanent **Return Home** link provides a direct recovery route without relying on browser history.
+The visitor sees the missing path in the station ledger, then tunes a silent visual receiver toward the only carrier that remains. They can search manually with the dial or use **Find the Carrier** to lock directly to 94.7 MHz. A second fragment waits at 101.3 MHz. A permanent **Return Home** link provides a direct recovery route without relying on browser history.
 
 The homepage (`/`) is a working introduction and receiver demo. Unknown paths are served by the same React experience from Vercel's native `404.html` document, retaining the original URL and HTTP 404 response.
 
@@ -12,6 +12,7 @@ The homepage (`/`) is a working introduction and receiver demo. Unknown paths ar
 
 - Original analog receiver illustration made with HTML, CSS, and inline SVG.
 - Responsive tuning slider with pointer, touch, and keyboard support.
+- Working **Find the Carrier** and **Reset Dial** controls.
 - Live signal meter and frequency readout.
 - Two discoverable broadcast fragments; no audio or autoplay.
 - Clear missing-path explanation and direct home recovery.
@@ -70,4 +71,5 @@ All artwork, marks, waveform bars, and receiver details are original CSS, HTML, 
 ## Screenshot
 
 Capture the deployed homepage and a missing-route view for the final submission. The missing-route view should show the URL label, receiver, recovered message, and the Return Home action.
+
 
