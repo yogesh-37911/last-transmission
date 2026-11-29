@@ -52,6 +52,8 @@ export default function App() {
 
   const activeSecret = secretFound && isOnSecret;
   const recovered = locked && isOnCarrier;
+  const recoveryHref = isMissing ? '/' : '/signal-lost';
+  const recoveryAction = isMissing ? 'Return home' : 'Open a lost address';
   const displaySignal = activeSecret ? 74 : signal;
   const receiverStatus = activeSecret
     ? 'ECHO RECOVERED'
@@ -159,14 +161,15 @@ export default function App() {
       </section>
 
       <section className="escape-row" aria-label="Recovery navigation">
-        <div className="escape-copy"><a className="escape-symbol" href="/" aria-label="Return home">↗</a><div><strong>{isMissing ? 'The way home is still marked.' : 'The home channel is always open.'}</strong><span>Leave the signal here. Return to a real address.</span></div></div>
-        <a className="home-link" href="/">RETURN HOME <span aria-hidden="true">→</span></a>
+        <div className="escape-copy"><a className="escape-symbol" href={recoveryHref} aria-label={recoveryAction}>↗</a><div><strong>{isMissing ? 'The way home is still marked.' : 'Try a lost address.'}</strong><span>{isMissing ? 'Leave the signal here. Return to a real address.' : 'Open an example missing route and find the receiver.'}</span></div></div>
+        <a className="home-link" href={recoveryHref}>{isMissing ? 'RETURN HOME' : 'OPEN A LOST ADDRESS'} <span aria-hidden="true">→</span></a>
       </section>
 
       <footer className="page-footer"><span>THE NIGHT ADDRESS OFFICE <b>·</b> FILE 04—A</span><span>NO PAGE / NO PANIC <i>✳</i> WE KEEP A LIGHT ON</span><a href="/signal-lost">OPEN A LOST ADDRESS <span aria-hidden="true">↗</span></a></footer>
     </main>
   );
 }
+
 
 
 
