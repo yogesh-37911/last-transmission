@@ -159,7 +159,7 @@ export default function App() {
       </section>
 
       <section className="escape-row" aria-label="Recovery navigation">
-        <div className="escape-copy"><span className="escape-symbol">↗</span><div><strong>{isMissing ? 'The way home is still marked.' : 'The home channel is always open.'}</strong><span>Leave the signal here. Return to a real address.</span></div></div>
+        <div className="escape-copy"><a className="escape-symbol" href="/" aria-label="Return home">↗</a><div><strong>{isMissing ? 'The way home is still marked.' : 'The home channel is always open.'}</strong><span>Leave the signal here. Return to a real address.</span></div></div>
         <a className="home-link" href="/">RETURN HOME <span aria-hidden="true">→</span></a>
       </section>
 
@@ -167,5 +167,6 @@ export default function App() {
     </main>
   );
 }
+
 
 
