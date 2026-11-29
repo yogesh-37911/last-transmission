@@ -2,7 +2,7 @@
 
 ## Project
 
-**The Last Transmission** — a missing address reaches the Night Address Office, an imaginary municipal bureau that once kept the names of streets erased from the map. Tune the receiver to recover its last message, then follow the always-visible route home.
+**The Last Transmission** — a newspaper case file opens a haunted missing-street story. Power on the receiver, tune through generated static to recover a spoken message, then follow the always-visible route home.
 
 ## Links
 
@@ -17,7 +17,7 @@ React, TypeScript, Vite, Vercel static hosting with a native custom 404 document
 
 ## AI and assets
 
-See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and [ASSET_CREDITS.md](ASSET_CREDITS.md). No external media assets are used.
+See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and [ASSET_CREDITS.md](ASSET_CREDITS.md). Browser-native speech synthesis provides the voice; static is generated in-browser, so there are no external media assets or API dependencies.
 
 ## Verification
 
@@ -33,6 +33,6 @@ Live verification on the Vercel deployment:
 | Built CSS | 200 | Pass |
 | Built JavaScript | 200 | Pass |
 
-Both missing URLs were opened directly; the nested route was reloaded and retained its URL while showing the custom experience. The Home page was opened in a fresh tab. On the live site, **Find the Carrier** locks to 94.7 MHz and reveals the main message; **Reset Dial** returns to scanning; the hidden 101.3 MHz fragment and keyboard arrow tuning also work. Visible focus was checked locally, and the layout was checked at a 360px viewport. A browser console inspection and slow-network audit remain unverified.
+The latest interaction changes were checked locally: the newspaper intro opens on the home page; the radio starts off and the dial is disabled; turning it on plays generated static; tuning to 94.7 MHz speaks the first message; and 101.3 MHz speaks the hidden second message. The transmission status reached **TRANSMISSION COMPLETE** for both messages. The live route status table above records the previous deployment; recheck after the audio update is deployed.
 
 

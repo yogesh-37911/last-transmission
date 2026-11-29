@@ -4,7 +4,7 @@ An interactive 404 experience for the haX.baby 404 Hackathon. A missing address 
 
 ## The experience
 
-The visitor sees the missing path in the station ledger, then tunes a silent visual receiver toward the only carrier that remains. They can search manually with the dial or use **Find the Carrier** to lock directly to 94.7 MHz. A second fragment waits at 101.3 MHz. A permanent **Return Home** link provides a direct recovery route without relying on browser history.
+On the homepage, a newspaper case file introduces Bellwether Lane before the receiver is revealed. The radio starts off. Turn it on to hear generated shortwave static, then tune the dial to 94.7 MHz to recover Mara Vale's spoken message. A second voice waits at 101.3 MHz. The voice uses the visitor's browser speech engine and available system voice; it is not a prerecorded voice actor. A missing address opens directly on the receiver with a permanent **Return Home** route.
 
 The homepage (`/`) is a working introduction and receiver demo. Unknown paths are served by the same React experience from Vercel's native `404.html` document, retaining the original URL and HTTP 404 response.
 
@@ -12,12 +12,15 @@ The homepage (`/`) is a working introduction and receiver demo. Unknown paths ar
 
 - Original analog receiver illustration made with HTML, CSS, and inline SVG.
 - Responsive tuning slider with pointer, touch, and keyboard support.
-- Working **Find the Carrier** and **Reset Dial** controls.
+- Animated newspaper case-file introduction.
+- Explicit radio power switch; the tuning dial stays disabled until power is on.
+- Generated, frequency-shifting shortwave static and spoken transmissions at 94.7 and 101.3 MHz.
+- **Reset Dial** restores the receiver to its starting frequency.
 - Live signal meter and frequency readout.
-- Two discoverable broadcast fragments; no audio or autoplay.
+- Two discoverable broadcast fragments; audio begins only after the visitor powers on the receiver.
 - Clear missing-path explanation and direct home recovery.
 - Reduced-motion support, visible keyboard focus, semantic controls, and live announcement of recovered text.
-- No analytics, trackers, external images, or runtime API calls.
+- No analytics, trackers, external images, or runtime API calls. Static is generated with Web Audio and voice uses browser-native speech synthesis.
 
 ## Technology
 
@@ -62,7 +65,7 @@ Expected responses are `200`, `404`, and `404`. Also open both missing URLs dire
 
 ## Accessibility
 
-The tuning control is a native range input. The signal meter exposes its current value; recovered transmission copy is announced through a polite live region. All actions are keyboard reachable with visible focus. Reduced-motion preferences disable ambient animation. The interface is silent and does not depend on animation to communicate status.
+The tuning control is a native range input and stays disabled while the receiver is powered down. The signal meter exposes its current value; recovered transmission copy is announced through a polite live region. All actions are keyboard reachable with visible focus. Reduced-motion preferences disable ambient animation. Voice playback depends on speech synthesis support and the voices installed in the visitor's browser or device; the readable transcript remains visible.
 
 ## Assets and disclosure
 
