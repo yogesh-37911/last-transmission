@@ -85,8 +85,6 @@ The tuning control is a native range input and stays disabled while the receiver
 
 The receiver, marks, controls, and waveform use original CSS, HTML, and inline SVG. The two story photographs are AI-generated images created for this project. No prerecorded audio is used. See [ASSET_CREDITS.md](ASSET_CREDITS.md) and [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
 
-## Screenshot
 
-Capture the deployed homepage and the separate 404 page for the final submission. The 404 page is a plain “404 Not Found” error document with no in-app navigation.
 
 
