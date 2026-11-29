@@ -491,7 +491,7 @@ function MysteryGame() {
   const transcript = currentChannel ? TRANSMISSIONS[currentChannel] : '';
   const noticeNode = notice && <p className="game-notice" role="status">{notice}</p>;
   const isEnding = route === '/final' && endingPhase !== 'idle';
-  if (isEnding && endingPhase === 'lost') return <main className="mystery-blackout" aria-label="Signal lost"><span>SIGNAL LOST.</span></main>;
+  if (isEnding && endingPhase === 'lost') return <main className="mystery-blackout" aria-label="Signal lost"><span>SIGNAL LOST.</span><button type="button" onClick={() => window.location.assign('/lost-signal')}>FOLLOW THE SIGNAL OUT <b aria-hidden="true">↗</b></button></main>;
 
   return <main className={'page-shell mystery-shell' + (progress.reducedMotion ? ' reduced-motion' : '') + (isEnding ? ' ending ending-' + endingPhase : '')}>
     {isEnding ? <>
