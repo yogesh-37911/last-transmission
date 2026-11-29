@@ -4,9 +4,9 @@ An interactive 404 experience for the haX.baby 404 Hackathon. A missing address 
 
 ## The experience
 
-On the homepage, a newspaper case file introduces the disappearance of Bellwether Lane before the receiver is revealed. The radio starts off. Turn it on to hear generated shortwave static, then tune to 94.7 MHz and 101.3 MHz to recover two spoken messages. The voice uses the visitor's browser speech engine and available system voice; it is not a prerecorded voice actor. Listening to both messages unlocks an eight-piece photograph puzzle. Reconstruct the photograph to recover an iron key, open the evidence box, then enter both logged frequencies to reveal and inspect the final photograph. The ending starts with flickering lights, then a blackout and synthetic scream. One final button opens a missing route that Vercel returns with HTTP 404 and the custom recovery page. A missing address opens directly on the receiver with a permanent **Return Home** route.
+On the homepage, a newspaper case file introduces the disappearance of Bellwether Lane before the receiver is revealed. The radio starts off. Turn it on to hear generated shortwave static, then tune to 94.7 MHz and 101.3 MHz to recover two spoken messages. The voice uses the visitor's browser speech engine and available system voice; it is not a prerecorded voice actor. Listening to both messages unlocks an eight-piece photograph puzzle. Reconstruct the photograph to recover an iron key, open the evidence box, then enter both logged frequencies to reveal and inspect the final photograph. The ending starts with flickering lights, then a blackout and synthetic scream. One final button opens a missing route that Vercel returns as a standalone **404 Not Found** page with HTTP 404 status.
 
-The homepage (`/`) is a working introduction and receiver demo. Unknown paths are served by the same React experience from Vercel's native `404.html` document, retaining the original URL and HTTP 404 response.
+The homepage (`/`) is a working introduction and receiver demo. Unknown paths are served from a standalone `404.html` document, retaining the original URL and returning HTTP 404.
 
 ## Features
 
@@ -52,7 +52,7 @@ npm run preview
 
 `npm run build` also runs the TypeScript type check before producing the production files.
 
-The build copies the compiled homepage to `dist/404.html`. Vercel serves that file for unmatched document paths with a genuine 404 status. The project intentionally has no catch-all rewrite.
+The build creates a standalone `dist/404.html`. Vercel serves that file for unmatched document paths with a genuine 404 status. The project intentionally has no catch-all rewrite.
 
 ## Deploy to Vercel
 
@@ -87,6 +87,6 @@ The receiver, marks, controls, and waveform use original CSS, HTML, and inline S
 
 ## Screenshot
 
-Capture the deployed homepage and a missing-route view for the final submission. The missing-route view should show the URL label, receiver, recovered message, and the Return Home action.
+Capture the deployed homepage and the separate 404 page for the final submission. The 404 page is a plain “404 Not Found” error document with no in-app navigation.
 
 
