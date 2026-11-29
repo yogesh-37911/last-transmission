@@ -53,6 +53,13 @@ export default function App() {
   const activeSecret = secretFound && isOnSecret;
   const recovered = locked && isOnCarrier;
   const displaySignal = activeSecret ? 74 : signal;
+  const receiverStatus = activeSecret
+    ? 'ECHO RECOVERED'
+    : recovered
+      ? 'CARRIER LOCKED'
+      : isMissing
+        ? 'SEARCHING'
+        : 'RECEIVER OPEN';
   const transmission = activeSecret
     ? 'A second voice, close to the mic: “The names we lost are still names. Leave a light on for the next one.”'
     : recovered
@@ -69,7 +76,7 @@ export default function App() {
           <span className="brand-type"><strong>NAO</strong><small>NIGHT ADDRESS OFFICE</small></span>
         </a>
         <div className="masthead-center"><span className="micro-label">MUNICIPAL AFTER-HOURS SERVICE</span><span className="masthead-rule" /></div>
-        <div className="live-state"><span className="live-dot" /><span>{isMissing ? 'CARRIER FOUND' : 'RECEIVER OPEN'}</span></div>
+        <div className="live-state" aria-live="polite"><span className="live-dot" /><span>{receiverStatus}</span></div>
       </header>
 
       <section className="intro" aria-labelledby="page-title">
@@ -103,7 +110,7 @@ export default function App() {
               <div className="meter-column">
                 <div className="meter-heading"><span>FIELD STRENGTH</span><span>{String(displaySignal).padStart(2, '0')}%</span></div>
                 <div className="meter" role="meter" aria-label="Signal strength" aria-valuemin={0} aria-valuemax={100} aria-valuenow={displaySignal}>
-                  {Array.from({ length: 16 }, (_, index) => <span key={index} className={index < Math.round(displaySignal / 7) ? 'meter-bar lit' : 'meter-bar'} />)}
+                  {Array.from({ length: 16 }, (_, index) => <span key={index} className={index < Math.round(displaySignal / 100 * 16) ? 'meter-bar lit' : 'meter-bar'} />)}
                 </div>
                 <div className="meter-caption"><span>NOISE</span><span>LOCK</span></div>
                 <div className="signal-note"><span className="signal-note-mark">{recovered || activeSecret ? '●' : '◌'}</span><span>{activeSecret ? 'SECOND VOICE' : recovered ? 'ADDRESS FOUND' : 'SCANNING QUIET'}</span></div>
@@ -124,7 +131,7 @@ export default function App() {
             </div>
 
             <div className="receiver-controls">
-              <button className="tune-button" type="button" onClick={() => document.getElementById('frequency')?.focus()}>
+              <button className="tune-button" type="button" onClick={() => tune(HOME_FREQUENCY)}>
                 <span className="button-icon" aria-hidden="true">⌁</span><span>FIND THE CARRIER</span><span className="button-arrow" aria-hidden="true">↗</span>
               </button>
               <button className="reset-button" type="button" onClick={resetReceiver}>RESET DIAL <span aria-hidden="true">↺</span></button>
@@ -160,4 +167,5 @@ export default function App() {
     </main>
   );
 }
+
 
