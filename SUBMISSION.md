@@ -2,7 +2,7 @@
 
 ## Project
 
-**The Last Transmission** — a newspaper case file opens a haunted missing-street story. Power on the receiver, tune through generated static to recover a spoken message, then follow the always-visible route home.
+**The Last Transmission** — a newspaper case file opens a haunted missing-street mystery. Recover two spoken radio transmissions, rebuild an archival photograph, use its key to open a sealed evidence box, and solve the final frequency lock to expose the station's hidden image.
 
 ## Links
 
@@ -33,6 +33,6 @@ Live verification on the Vercel deployment:
 | Built CSS | 200 | Pass |
 | Built JavaScript | 200 | Pass |
 
-The audio release is live at commit `b1d8aa6`. The homepage newspaper, powered-off start, and disabled tuning control were confirmed on the live site. At 94.7 MHz and 101.3 MHz, the live receiver revealed each transcript and displayed the matching incoming-voice state; locally, both messages reached **TRANSMISSION COMPLETE**. The single-segment missing route was also opened live and showed the powered-off receiver with its **Return Home** link.
+The current mystery extension has been verified locally in the browser: direct entry to a locked route returned to the station; both transmissions played to completion and unlocked the puzzle; restoring all eight pieces awarded the key; inserting it opened the evidence box; and the final frequency lock revealed the hidden photograph. The ending ran through blackout to its closing signal. The production deployment still needs to be updated and checked after these changes are pushed.
 
 
