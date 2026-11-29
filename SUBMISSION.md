@@ -6,10 +6,10 @@
 
 ## Links
 
-- Live URL: Pending Vercel deployment.
+- Live URL: https://last-transmission-orcin.vercel.app/
 - Public source repository: https://github.com/yogesh-37911/last-transmission
-- Single-segment missing URL: Pending live verification.
-- Nested missing URL: Pending live verification.
+- Single-segment missing URL: https://last-transmission-orcin.vercel.app/signal-lost (HTTP 404)
+- Nested missing URL: https://last-transmission-orcin.vercel.app/archive/ward-7/missing (HTTP 404)
 
 ## Stack
 
@@ -21,5 +21,17 @@ See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and [ASSET_CREDITS.md](ASSET_CREDITS.md
 
 ## Verification
 
-Deployment and live HTTP status checks have not yet been recorded. Add the observed homepage, missing-path, and asset status codes after deployment; do not mark the submission eligible until both single-segment and nested missing paths return HTTP 404.
+Live verification on the Vercel deployment:
+
+| Request | Observed status | Result |
+|---|---:|---|
+| `/` | 200 | Pass |
+| `/signal-lost` | 404 | Pass |
+| `/archive/ward-7/missing` | 404 | Pass |
+| `/favicon.svg` | 200 | Pass |
+| `/favicon.ico` | 200 | Pass |
+| Built CSS | 200 | Pass |
+| Built JavaScript | 200 | Pass |
+
+Both missing URLs were opened directly; the nested route was reloaded and retained its URL while showing the custom experience. The Home page was opened in a fresh tab. The 94.7 MHz transmission and hidden 101.3 MHz fragment were exercised in the browser. Keyboard arrow tuning and visible focus were checked locally; the layout was checked at a 360px viewport. A browser console inspection and slow-network audit remain unverified.
 
